@@ -162,11 +162,11 @@ public final class GradientNode extends ParentNode implements DynamicShadowNode.
                     hue = futureHue;
                 }
 
-                float sat = Mth.clamp(colorB.s() * progress + colorA.s() * (1 - progress), 0, 1);
-                float value = Mth.clamp(colorB.v() * progress + colorA.v() * (1 - progress), 0, 1);
+                float sat = Math.clamp(colorB.s() * progress + colorA.s() * (1 - progress), 0, 1);
+                float value = Math.clamp(colorB.v() * progress + colorA.v() * (1 - progress), 0, 1);
 
                 return TextColor.fromRgb(HSV.toRgb(
-                        Mth.clamp(hue, 0, 1),
+                        Math.clamp(hue, 0, 1),
                         sat,
                         value));
             };

@@ -21,7 +21,7 @@ import java.util.List;
 public class ClientTestMod implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("test", "placeholders"), (graphics, deltaTracker) -> {
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("test", "placeholders"), (graphics) -> {
             var parsed = NodeParser.builder().clientPlaceholders().quickText().build().parseComponent(
                     """
                             <rb>Hello world!</>

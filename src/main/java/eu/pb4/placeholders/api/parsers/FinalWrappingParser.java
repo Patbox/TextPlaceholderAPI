@@ -7,6 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.network.chat.ResolutionContext;
 
+import java.util.Optional;
 import java.util.function.Function;
 
 
@@ -21,9 +22,16 @@ public record FinalWrappingParser(FinalizerNode.Finalizer finalizer, boolean isD
 
 
     public static final FinalWrappingParser FLATTEN_COMPONENT = new FinalWrappingParser(x -> {
-        var res = Component.empty();
-        res.getSiblings().addAll(x.toFlatList());
-        return res;
+        var result = Component.empty();
+        x.visitUnbounded((style, contents) -> {
+            if (!contents.isEmpty()) {
+                result.append(Component.literal(contents).withStyle(style));
+            }
+
+            return Optional.empty();
+        }, x.getStyle());
+
+        return result;
     });
 
     public static FinalWrappingParser resolving(ResolutionContext resolutionContext) {

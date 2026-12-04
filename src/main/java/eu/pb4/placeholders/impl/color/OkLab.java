@@ -68,9 +68,9 @@ public record OkLab(float l, float a, float b) {
             //mult = 1 / (max + min);
         }
         return GeneralUtils.rgbToInt(
-                 Mth.clamp(r * mult, 0, 1),
-                 Mth.clamp(g * mult, 0, 1),
-                 Mth.clamp(b * mult, 0, 1)
+                 Math.clamp(r * mult, 0, 1),
+                 Math.clamp(g * mult, 0, 1),
+                 Math.clamp(b * mult, 0, 1)
         );
     }
 }

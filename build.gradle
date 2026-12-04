@@ -1,8 +1,7 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version '1.14.+'
+	id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT'
 	id 'maven-publish'
-	id "com.modrinth.minotaur" version "2.+"
-	id 'com.matthewprenger.cursegradle' version '1.4.0'
+	id "me.modmuss50.mod-publish-plugin" version "2.2.0"
 }
 
 base {
@@ -137,66 +136,39 @@ publishing {
 	}
 }
 
-if (System.getenv("MODRINTH")) {
-	modrinth {
-		token = System.getenv("MODRINTH")
-		projectId = 'eXts2L7r'// The ID of your modrinth project, slugs will not work.
-		versionNumber = "" + version // The version of the mod to upload.
-		versionType = "release"
-		uploadFile = jar // This links to a task that builds your mod jar and sets "uploadFile" to the mod jar.
+publishMods {
+	changelog = System.getenv("CHANGELOG")
+	type = STABLE
+	file = jar.archiveFile
+	modLoaders.add("fabric")
 
-		List<String> supportedVersions = new ArrayList<>();
-		supportedVersions.add(project.minecraft_version);
-		for (String a : project.mc_extra_supported.split(",")) {
-			if (!a.strip().isEmpty()) {
-				supportedVersions.add(a.strip())
-			}
-		}
-
-		gameVersions = supportedVersions
-
-		changelog = System.getenv("CHANGELOG")
-		loaders = ["fabric"]
-	}
-
-	jar {
-		finalizedBy project.tasks.modrinth
-	}
-}
-
-
-/*curseforge {
 	if (System.getenv("CURSEFORGE")) {
-		apiKey = System.getenv("CURSEFORGE")
+		curseforge {
+			projectId = "1037459"
+			accessToken = System.getenv("CURSEFORGE")
+			client = true
+			server = true
 
-		project {
-			id = "1037459"
-			releaseType = "release"
-			changelog = System.getenv("CHANGELOG")
-			changelogType = "markdown"
-			addGameVersion((project.minecraft_version.contains("-") ? ((String) project.minecraft_version.split("-")[0] + "-snapshot") : project.minecraft_version))
-			addGameVersion "Fabric"
-			addGameVersion "Server"
-			addGameVersion "Client"
-
+			minecraftVersions.add((project.minecraft_version.contains("-") ? ((String) project.minecraft_version.split("-")[0] + "-snapshot") : project.minecraft_version))
 			for (String a : project.mc_extra_supported.split(",")) {
 				if (!a.strip().isEmpty()) {
-					addGameVersion(a.strip())
+					minecraftVersions.add(a.strip())
 				}
-			}
-
-			mainArtifact(jar.archiveFile)
-
-			afterEvaluate {
-				uploadTask.dependsOn("jar")
 			}
 		}
 	}
 
-	options {
-		forgeGradleIntegration = false
+	if (System.getenv("MODRINTH")) {
+		modrinth {
+			accessToken = System.getenv("MODRINTH")
+			projectId = 'eXts2L7r'
+
+			minecraftVersions.add(project.minecraft_version);
+			for (String a : project.mc_extra_supported.split(",")) {
+				if (!a.strip().isEmpty()) {
+					minecraftVersions.add(a.strip())
+				}
+			}
+		}
 	}
-	jar {
-		finalizedBy project.tasks.curseforge
-	}
-}*/
+}
