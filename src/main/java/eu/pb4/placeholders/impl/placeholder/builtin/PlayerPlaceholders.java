@@ -115,7 +115,7 @@ public class PlayerPlaceholders {
         Placeholders.registerCommon(Placeholders.getCommonPlaceholders().get(Identifier.fromNamespaceAndPath("player", "displayname_unformatted")).withId(Identifier.fromNamespaceAndPath("player", "display_name_unformatted")));
 
         Placeholders.registerCommon(Identifier.fromNamespaceAndPath("player", "inventory_slot"), (ctx, arg) -> {
-            if (ctx.hasPlayer() && arg != null) {
+            if (ctx.hasPlayer() && arg != null && !arg.isEmpty()) {
                 try {
                     int slot = Integer.parseInt(arg);
 
@@ -137,7 +137,7 @@ public class PlayerPlaceholders {
         });
 
         Placeholders.registerCommon(Identifier.fromNamespaceAndPath("player", "inventory_slot_no_rarity"), (ctx, arg) -> {
-            if (ctx.hasPlayer() && arg != null) {
+            if (ctx.hasPlayer() && arg != null && !arg.isEmpty()) {
                 try {
                     int slot = Integer.parseInt(arg);
 
@@ -159,7 +159,7 @@ public class PlayerPlaceholders {
         });
 
         Placeholders.registerCommon(Identifier.fromNamespaceAndPath("player", "equipment_slot"), (ctx, arg) -> {
-            if (ctx.hasPlayer() && arg != null) {
+            if (ctx.hasPlayer() && arg != null && !arg.isEmpty()) {
                 try {
                     var slot = EquipmentSlot.byName(arg);
 
@@ -175,7 +175,7 @@ public class PlayerPlaceholders {
         });
 
         Placeholders.registerCommon(Identifier.fromNamespaceAndPath("player", "equipment_slot_no_rarity"), (ctx, arg) -> {
-            if (ctx.hasPlayer() && arg != null) {
+            if (ctx.hasPlayer() && arg != null && !arg.isEmpty()) {
                 try {
                     var slot = EquipmentSlot.byName(arg);
 
@@ -193,7 +193,7 @@ public class PlayerPlaceholders {
         Placeholders.registerServer(Identifier.fromNamespaceAndPath("player", "playtime"), (ctx, arg) -> {
             if (ctx.hasServerPlayer()) {
                 int x = ctx.serverPlayer().getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME));
-                return PlaceholderResult.value(arg != null
+                return PlaceholderResult.value(arg != null && !arg.isEmpty()
                         ? DurationFormatUtils.formatDuration((long) x * 50, arg, true)
                         : GeneralUtils.durationToString((long) x / 20)
                 );
@@ -203,7 +203,7 @@ public class PlayerPlaceholders {
         });
 
         Placeholders.registerServer(Identifier.fromNamespaceAndPath("player", "statistic"), (ctx, arg) -> {
-            if (ctx.hasServerPlayer() && arg != null) {
+            if (ctx.hasServerPlayer() && arg != null && !arg.isEmpty()) {
                 try {
                     var args = arg.split(" ");
 
@@ -240,7 +240,7 @@ public class PlayerPlaceholders {
         });
 
         Placeholders.registerServer(Identifier.fromNamespaceAndPath("player", "statistic_raw"), (ctx, arg) -> {
-            if (ctx.hasServerPlayer() && arg != null) {
+            if (ctx.hasServerPlayer() && arg != null && !arg.isEmpty()) {
                 try {
                     var args = arg.split(" ");
 
@@ -277,7 +277,7 @@ public class PlayerPlaceholders {
         });
 
         Placeholders.registerServer(Identifier.fromNamespaceAndPath("player", "objective"), (ctx, arg) -> {
-            if (ctx.hasPlayer() && arg != null) {
+            if (ctx.hasPlayer() && arg != null && !arg.isEmpty()) {
                 try {
                     ServerScoreboard scoreboard = ctx.server().getScoreboard();
                     Objective scoreboardObjective = scoreboard.getObjective(arg);
@@ -336,7 +336,7 @@ public class PlayerPlaceholders {
                 double value = ctx.entity().getX();
                 String format = "%.2f";
 
-                if (arg != null) {
+                if (arg != null && !arg.isEmpty()) {
                     try {
                         int x = Integer.parseInt(arg);
                         format = "%." + x + "f";
@@ -356,7 +356,7 @@ public class PlayerPlaceholders {
                 double value = ctx.entity().getY();
                 String format = "%.2f";
 
-                if (arg != null) {
+                if (arg != null && !arg.isEmpty()) {
                     try {
                         int x = Integer.parseInt(arg);
                         format = "%." + x + "f";
@@ -376,7 +376,7 @@ public class PlayerPlaceholders {
                 double value = ctx.entity().getZ();
                 String format = "%.2f";
 
-                if (arg != null) {
+                if (arg != null && !arg.isEmpty()) {
                     try {
                         int x = Integer.parseInt(arg);
                         format = "%." + x + "f";
@@ -395,7 +395,7 @@ public class PlayerPlaceholders {
             if (ctx.hasEntity()) {
                 ServerLevel otherWorld = null;
 
-                if (arg != null) {
+                if (arg != null && !arg.isEmpty()) {
                     var worldId = Identifier.tryParse(arg);
                     if (worldId != null) {
                         otherWorld = ctx.server().getLevel(ResourceKey.create(Registries.DIMENSION, worldId));
@@ -409,7 +409,7 @@ public class PlayerPlaceholders {
                 double value = ctx.entity().getX() * DimensionType.getTeleportationScale(ctx.entity().level().dimensionType(), otherWorld.dimensionType());
                 String format = "%.2f";
 
-                if (arg != null) {
+                if (arg != null && !arg.isEmpty()) {
                     try {
                         int x = Integer.parseInt(arg);
                         format = "%." + x + "f";
@@ -428,7 +428,7 @@ public class PlayerPlaceholders {
             if (ctx.hasEntity()) {
                 ServerLevel otherWorld = null;
 
-                if (arg != null) {
+                if (arg != null && !arg.isEmpty()) {
                     var worldId = Identifier.tryParse(arg);
                     if (worldId != null) {
                         otherWorld = ctx.server().getLevel(ResourceKey.create(Registries.DIMENSION, worldId));
@@ -442,7 +442,7 @@ public class PlayerPlaceholders {
                 double value = ctx.entity().getY() * DimensionType.getTeleportationScale(ctx.entity().level().dimensionType(), otherWorld.dimensionType());
                 String format = "%.2f";
 
-                if (arg != null) {
+                if (arg != null && !arg.isEmpty()) {
                     try {
                         int x = Integer.parseInt(arg);
                         format = "%." + x + "f";
@@ -461,7 +461,7 @@ public class PlayerPlaceholders {
             if (ctx.hasEntity()) {
                 ServerLevel otherWorld = null;
 
-                if (arg != null) {
+                if (arg != null && !arg.isEmpty()) {
                     var worldId = Identifier.tryParse(arg);
                     if (worldId != null) {
                         otherWorld = ctx.server().getLevel(ResourceKey.create(Registries.DIMENSION, worldId));
@@ -475,7 +475,7 @@ public class PlayerPlaceholders {
                 double value = ctx.entity().getZ() * DimensionType.getTeleportationScale(ctx.entity().level().dimensionType(), otherWorld.dimensionType());
                 String format = "%.2f";
 
-                if (arg != null) {
+                if (arg != null && !arg.isEmpty()) {
                     try {
                         int x = Integer.parseInt(arg);
                         format = "%." + x + "f";
@@ -537,16 +537,16 @@ public class PlayerPlaceholders {
                 var color = waypoint.waypointIcon().color.orElseGet(() -> ARGB.scaleRGB(ARGB.color(255, ctx.entity().getUUID().hashCode()), 0.9F)) & 0xFFFFFF;
                 return PlaceholderResult.value(String.format(Locale.ROOT, "#%06X", color));
             } else {
-                return arg != null ? PlaceholderResult.value(Component.literal(arg)) : PlaceholderResult.invalid("No player!");
+                return arg != null && !arg.isEmpty() ? PlaceholderResult.value(Component.literal(arg)) : PlaceholderResult.invalid("No player!");
             }
         });
 
         Placeholders.registerCommon(Identifier.fromNamespaceAndPath("player", "team_color"), (ctx, arg) -> {
             if (ctx.hasEntity()) {
                 var team = ctx.entity().getTeam();
-                return PlaceholderResult.value(team == null && team.getColor().isPresent() ? (arg != null ? Component.literal(arg) : Component.literal("white")) : Component.literal(team.getColor().orElseThrow().getSerializedName()));
+                return PlaceholderResult.value(team == null && team.getColor().isPresent() ? (arg != null && !arg.isEmpty() ? Component.literal(arg) : Component.literal("white")) : Component.literal(team.getColor().orElseThrow().getSerializedName()));
             } else {
-                return arg != null ? PlaceholderResult.value(Component.literal(arg)) : PlaceholderResult.invalid("No player!");
+                return arg != null && !arg.isEmpty() ? PlaceholderResult.value(Component.literal(arg)) : PlaceholderResult.invalid("No player!");
             }
         });
 

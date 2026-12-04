@@ -31,7 +31,7 @@ public class ServerPlaceholders {
             double tps = TimeUnit.SECONDS.toMillis(1) / Math.max(ctx.server().getCurrentSmoothedTickTime(), ctx.server().tickRateManager().millisecondsPerTick());
             String format = "%.1f";
 
-            if (arg != null) {
+            if (arg != null && !arg.isEmpty()) {
                 try {
                     int x = Integer.parseInt(arg);
                     format = "%." + x + "f";
@@ -47,7 +47,7 @@ public class ServerPlaceholders {
             double tps = TimeUnit.SECONDS.toMillis(1) / Math.max(ctx.server().getCurrentSmoothedTickTime(), ctx.server().tickRateManager().millisecondsPerTick());
             String format = "%.1f";
 
-            if (arg != null) {
+            if (arg != null && !arg.isEmpty()) {
                 try {
                     int x = Integer.parseInt(arg);
                     format = "%." + x + "f";
@@ -90,7 +90,7 @@ public class ServerPlaceholders {
                     ref.ms = System.currentTimeMillis() - ctx.server().getTickCount() * 50L;
                 }
 
-                return PlaceholderResult.value(arg != null
+                return PlaceholderResult.value(arg != null && !arg.isEmpty()
                         ? DurationFormatUtils.formatDuration((System.currentTimeMillis() - ref.ms), arg, true)
                         : GeneralUtils.durationToString((System.currentTimeMillis() - ref.ms) / 1000)
                 );
@@ -110,7 +110,7 @@ public class ServerPlaceholders {
         });
 
         Placeholders.registerCommon(Identifier.fromNamespaceAndPath("server", "mod_version"), (ctx, arg) -> {
-            if (arg != null) {
+            if (arg != null && !arg.isEmpty()) {
                 var container = FabricLoader.getInstance().getModContainer(arg);
 
                 if (container.isPresent()) {
@@ -121,7 +121,7 @@ public class ServerPlaceholders {
         });
 
         Placeholders.registerCommon(Identifier.fromNamespaceAndPath("server", "mod_name"), (ctx, arg) -> {
-            if (arg != null) {
+            if (arg != null && !arg.isEmpty()) {
                 var container = FabricLoader.getInstance().getModContainer(arg);
 
                 if (container.isPresent()) {
@@ -140,7 +140,7 @@ public class ServerPlaceholders {
         });
 
         Placeholders.registerCommon(Identifier.fromNamespaceAndPath("server", "mod_description"), (ctx, arg) -> {
-            if (arg != null) {
+            if (arg != null && !arg.isEmpty()) {
                 var container = FabricLoader.getInstance().getModContainer(arg);
 
                 if (container.isPresent()) {

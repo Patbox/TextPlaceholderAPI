@@ -103,7 +103,7 @@ public class WorldPlaceholders {
             NaturalSpawner.SpawnState info = world.getChunkSource().getLastSpawnState();
 
             MobCategory spawnGroup = null;
-            if (arg != null) {
+            if (arg != null && !arg.isEmpty()) {
                 spawnGroup = MobCategory.valueOf(arg.toUpperCase(Locale.ROOT));
             }
 
@@ -140,7 +140,7 @@ public class WorldPlaceholders {
             NaturalSpawner.SpawnState info = world.getChunkSource().getLastSpawnState();
 
             MobCategory spawnGroup = null;
-            if (arg != null) {
+            if (arg != null && !arg.isEmpty()) {
                 spawnGroup = MobCategory.valueOf(arg.toUpperCase(Locale.ROOT));
             }
 
@@ -167,7 +167,7 @@ public class WorldPlaceholders {
             NaturalSpawner.SpawnState info = world.getChunkSource().getLastSpawnState();
 
             MobCategory spawnGroup = null;
-            if (arg != null) {
+            if (arg != null && !arg.isEmpty()) {
                 spawnGroup = MobCategory.valueOf(arg.toUpperCase(Locale.ROOT));
             }
 
